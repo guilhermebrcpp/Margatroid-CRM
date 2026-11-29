@@ -1,4 +1,7 @@
+<<<<<<< Updated upstream
 import DashBoard from "../components/DashBoard";
+=======
+>>>>>>> Stashed changes
 import {Line, Bar, Pie} from "react-chartjs-2";
 import "../context/ContactsContext.tsx";
 import {
@@ -13,7 +16,12 @@ import {
     Legend,
     ArcElement
 } from "chart.js"
+<<<<<<< Updated upstream
 import { ContactsProvider, useContacts } from "../context/ContactsContext.tsx";
+=======
+import { useContacts } from "../context/ContactsContext.tsx";
+import { useEffect, useState } from "react";
+>>>>>>> Stashed changes
 
 ChartJS.register(
     CategoryScale, 
@@ -58,15 +66,26 @@ const dataLine = {
 
 function HomePage(){
     const {contacts} = useContacts();
-    const frase = contacts[0].name;
+    const frase = contacts[0]?.name;
     const clients_total_count = contacts.length;
 
     return(
         <div>
+<<<<<<< Updated upstream
             <ContactsProvider>
                 <DashBoard></DashBoard>
                 <div style={{overflow:"auto", height:"100vh", border:"3px solid black", padding:"2rem", paddingTop:"1rem"}}>
                     
+=======
+            <>
+                <div style={{padding:"2rem", paddingTop:"1rem"}}>
+                    <div style={{display:"flex", marginBottom:"1rem"}}>
+                        <div>
+                            <h3>Dashboard</h3>
+                            <p>Bem vindo à Dashboard, onde você encontra uma visão geral do seu negócio, com gráficos, métricas e informações essenciais em um só lugar.</p>
+                        </div>
+                    </div>
+>>>>>>> Stashed changes
                     <div className="row">
                         <div className="col">
                             <div style={{display:"flex", justifyContent:"space-evenly"}}>
@@ -165,7 +184,7 @@ function HomePage(){
                         </div>
                     </div>
                 </div>
-            </ContactsProvider>
+            </>
         </div>
     );
 }
