@@ -1,7 +1,8 @@
 .dashboardbutton {
-    background-color: white;
+    /*background-color: white;*/
+    background-color: rgb(52, 80, 107);
     color: black;
-    font-weight: 700;
+    font-weight: 500;
     /*padding-top: 0px;
     margin-bottom: 0.5rem;*/
     align-items: center;
@@ -13,15 +14,62 @@
     margin-bottom: 0px;
     text-decoration: none;
     text-align: left;
-    color: black;
+    color: white;
     margin-left: 0.5rem;
+    display: inline-block;
 }
 
 .dashboardbutton:hover{
-    background-color: grey;
-    border-radius: 0.25rem 0.25rem 0.25rem 0.25rem;
+    background-color: rgb(23, 30, 37);
+}
+
+.DashBoardIcon{
+    font-size: 2rem;
+    color: white;
 }
 
 .chamado_button:hover{
     background-color: grey;
+}
+
+th{
+    background-color: rgb(124, 154, 202);
+    border-right: 1px solid white;
+    border-bottom: none;
+    padding: 0.5rem;
+    font-weight: normal;
+}
+td{
+    padding-left: 0.5rem;
+}
+
+.chamado_table_row{
+    border-bottom: 1px solid lightgray;
+    border-top: 1px solid lightgray;
+    border-left: 1px solid lightgray;
+    border-right: 1px solid lightgray;
+    padding-bottom: 6.25rem;
+    padding-top: 0.25rem;
+}
+
+.chamado_table_row:hover{
+    /*background-color: grey;
+    */box-shadow: 2px 2px 5px grey;
+    /*border: 1px solid lightgray;
+    */cursor: pointer;
+}
+
+.chamado_table_cell{
+    padding-bottom: 0.25rem;
+    padding-top: 0.25rem;
+}
+
+.chamado_table_cell_title{
+    font-weight: 600;
+}
+
+.chamados_table_header{
+    margin-bottom: 10rem;
+    border-top-left-radius: 0.5rem;
+    border-top-right-radius: 0.5rem;
 }
