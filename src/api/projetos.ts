@@ -5,6 +5,7 @@
 
 import { request } from "./http";
 import { deleteChamado, type ChamadoApi } from "./chamados";
+import type { AgenteApi } from "./agentes";
 import { normalizeCnpj } from "../utils/cnpj";
 
 /** Colunas da tabela "projeto" (conforme devolvidas por GET /api/projeto). */
@@ -22,16 +23,6 @@ export type ProjetoApi = {
     data_conclusao?: string | null;
 };
 
-/**
- * id_agente é NOT NULL e único em "projeto", então cada projeto recebe um inteiro aleatório
- * (até 2.000.000.000, dentro do limite de um int do Postgres).
- * Se id_agente for chave estrangeira de agente.id, o banco recusará números sem agente correspondente.
- */
-export function gerarIdAgenteAleatorio(): number {
-    const [n] = crypto.getRandomValues(new Uint32Array(1));
-    return (n % 2_000_000_000) + 1;
-}
-
 /** Valor de "status" de um projeto recém-criado (a coluna não aceita null). Ajuste se 0 não for "novo". */
 export const STATUS_PROJETO_INICIAL = 0;
 
@@ -45,7 +36,7 @@ export async function createProjeto(projeto: {
     titulo: string;
     descricao: string;
     cnpj_cliente: number | string;
-    /** NOT NULL e único no banco. */
+    /** Id de um agente já existente em "agente" (NOT NULL). */
     id_agente: number;
 }) {
     await request("/projeto", {
@@ -65,20 +56,23 @@ export async function createProjeto(projeto: {
 export class LeadNaoRemovidoError extends Error {}
 
 /**
- * Move um lead para projetos: cria o projeto com os dados do lead e depois remove o lead.
+ * Move um lead para projetos: cria o projeto com os dados do lead e o agente escolhido, e depois remove o lead.
  * A ordem é essa de propósito: se algo falhar no meio, nunca se perde o lead.
- * Campos copiados do lead: titulo, descricao, cnpj_cliente. O status inicial é definido em createProjeto
- * e o id_agente é um número aleatório (ver gerarIdAgenteAleatorio).
+ * Campos copiados do lead: titulo, descricao, cnpj_cliente. O status inicial é definido em createProjeto.
  */
-export async function converterLeadEmProjeto(lead: ChamadoApi) {
+export async function converterLeadEmProjeto(lead: ChamadoApi, agente: AgenteApi) {
     if (lead.id === undefined || lead.id === null) {
         throw new Error('O lead não tem o campo "id", necessário para removê-lo de Leads.');
+    }
+    const idAgente = Number(agente.id);
+    if (!Number.isInteger(idAgente)) {
+        throw new Error("O agente selecionado não tem um id numérico válido.");
     }
     await createProjeto({
         titulo: lead.titulo,
         descricao: lead.descricao ?? "",
         cnpj_cliente: lead.cnpj_cliente,
-        id_agente: gerarIdAgenteAleatorio(),
+        id_agente: idAgente,
     });
     try {
         await deleteChamado(lead.id);
