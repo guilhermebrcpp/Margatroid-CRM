@@ -91,12 +91,12 @@ function Projects() {
                         <tbody>
                             {rows.map((row, i) => (
                                 <tr className="chamado_table_row" key={row.id ?? i}>
-                                    <td className="chamado_table_cell chamado_table_cell_title" style={{minWidth:"15rem"}}>{row.titulo}</td>
-                                    <td className="chamado_table_cell" style={{minWidth:"65rem"}}>{row.descricao}</td>
-                                    <td className="chamado_table_cell" style={{minWidth:"13rem"}}>
+                                    <td className="chamado_table_cell chamado_table_cell_title" style={{width:"13%"}}>{row.titulo}</td>
+                                    <td className="chamado_table_cell" style={{width:"55%"}}>{row.descricao}</td>
+                                    <td className="chamado_table_cell" style={{width:"7%"}}>
                                         {getContact(String(row.cnpj_cliente))?.name ?? formatStoredCnpj(row.cnpj_cliente)}
                                     </td>
-                                    <td className="chamado_table_cell" style={{minWidth:"6.5rem"}}>{formatDate(row.data_inicio)}</td>
+                                    <td className="chamado_table_cell" style={{width:"5%"}}>{formatDate(row.data_inicio)}</td>
                                 </tr>
                             ))}
                         </tbody>

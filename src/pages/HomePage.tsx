@@ -64,7 +64,8 @@ async function teste_api(){
     return json["id"]
 }
 
-import { ArrowSprintRegular } from '@fluentui/react-icons';
+import { AppsListRegular, ArrowSprintRegular, PeopleTeamRegular, SettingsCogMultipleFilled } from '@fluentui/react-icons';
+import { Link } from "react-router-dom";
 
 async function return_all_projects_tags(){
     const url = "https://jaga-crm-back.vercel.app/api/projeto"
@@ -100,7 +101,8 @@ function HomePage(){
             data: [1, 2, 3, 4],
             backgroundColor: [
                 'rgb(43, 145, 213)'
-            ]
+            ],
+            borderColor: 'rgb(43, 145, 213)'
             },
         ],
         });
@@ -119,10 +121,11 @@ function HomePage(){
             datasets: [
                 {
                 label: 'Clientes Novos',
-                data: [json["id"], 12, 8, 6],
+                data: [5, 9, 8, 6],
                 backgroundColor: [
                     'rgb(43, 145, 213)'
-                ]
+                ],
+                borderColor: 'rgb(43, 145, 213)'
                 },
             ],
             })
@@ -148,7 +151,64 @@ function HomePage(){
                         </div>
                     </div>
                     <div className="row">
-                        <div className="col-8">
+                        <div className="col">
+                            <Link to={"/projetos"} style={{textDecoration: "none", color: "inherit"}}>
+                                <div className="dashboard-card DashboardCardBlue" style={{display: "flex", position:"relative", justifyContent:"center", border: "1px solid grey", borderRadius:"0.5rem", padding:"1rem" , boxShadow:"4px 4px 10px grey"}}>
+                                    <SettingsCogMultipleFilled style={{top:"10px", left:"10px", position:"absolute", fontSize:"2rem", textAlign:"left", display:"block"}}/>
+                                    <div style={{display: "flex", flexDirection:"column", alignItems:"center"}}>
+                                        <h3 style={{marginBottom:"0rem"}}>52</h3>
+                                        <p style={{marginBottom:"0rem"}}>Projetos</p>
+                                    </div>
+                                </div>
+                            </Link>
+                        </div>
+                        <div className="col">
+                            <Link to={"/clientes"} style={{textDecoration: "none", color: "inherit"}}>
+                                <div className="dashboard-card DashboardCardRed" style={{display: "flex", position:"relative", justifyContent:"center", border: "1px solid grey", borderRadius:"0.5rem", padding:"1rem" , boxShadow:"4px 4px 10px grey"}}>
+                                    <PeopleTeamRegular style={{top:"10px", left:"10px", position:"absolute", fontSize:"2rem", textAlign:"left", display:"block"}}/>
+                                    <div style={{display: "flex", flexDirection:"column", alignItems:"center"}}>
+                                        <h3 style={{marginBottom:"0rem"}}>22</h3>
+                                        <p style={{marginBottom:"0rem"}}>Clientes</p>
+                                    </div>
+                                </div>
+                            </Link>
+                        </div>
+                        <div className="col">
+                            <Link to={"/chamados"} style={{textDecoration: "none", color: "inherit"}}>
+                                <div className="dashboard-card DashboardCardYellow" style={{display: "flex", position:"relative", justifyContent:"center", border: "1px solid grey", borderRadius:"0.5rem", padding:"1rem" , boxShadow:"4px 4px 10px grey"}}>
+                                    <AppsListRegular style={{top:"10px", left:"10px", position:"absolute", fontSize:"2rem", textAlign:"left", display:"block"}}/>
+                                    <div style={{display: "flex", flexDirection:"column", alignItems:"center"}}>
+                                        <h3 style={{marginBottom:"0rem"}}>183</h3>
+                                        <p style={{marginBottom:"0rem"}}>Leads em espera</p>
+                                    </div>
+                                </div>
+                            </Link>
+                        </div>
+                    </div>
+                    
+                    <br></br>
+                    
+                    <div className="row">
+                        <div className="col">
+                            <h3 style={{textAlign:"left"}}>Tipos de Projeto</h3>
+                            <div style={{width:"25rem", height:"15rem", margin:"0 auto"}}>
+                                <Pie data={data} options={{maintainAspectRatio: false, plugins: { legend: { position: 'right' }}}}></Pie>
+                            </div>
+                        </div>
+                        <div className="col" style={{display:"flex", alignItems:"center", justifyContent:"center"}}>
+                            <div>
+                                <h3 style={{textAlign:"center"}}>Clientes novos por mês</h3>
+                                <div style={{width:"30rem", height:"15rem", margin:"0 auto", aspectRatio: 1}}>
+                                    <Line options={undefined} data={dataLine}/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <br></br>
+
+                    <div className="row">
+                        <div className="col">
                             <div style={{border:"1px solid grey", borderRadius:"0.5rem", padding:"1rem", boxShadow:"4px 4px 10px grey"}}>
                                 <h3 style={{textAlign:"left", marginBottom:"1rem"}}>Projetos recentes</h3>
                                 <table>
@@ -161,25 +221,6 @@ function HomePage(){
                                     </tr>
                                     {projects_table}
                                 </table>
-                            </div>
-                        </div>
-                        <div className="col-4">
-                            <div style={{border: "1px solid grey", borderRadius:"0.5rem", padding:"1rem" , boxShadow:"4px 4px 10px grey"}}>
-                                <h3 style={{textAlign:"left"}}>Tipos de Projeto</h3>
-                                <div style={{width:"25rem", height:"15rem", margin:"0 auto"}}>
-                                    <Pie data={data} options={{maintainAspectRatio: false, plugins: { legend: { position: 'right' }}}}></Pie>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <hr></hr>
-                    <div className="row">
-                        <div className="col" style={{display:"flex", alignItems:"center", justifyContent:"center"}}>
-                            <div>
-                                <h3 style={{textAlign:"center"}}>Chamados novos por mês</h3>
-                                <div style={{width:"30rem", height:"15rem", margin:"0 auto", aspectRatio: 1}}>
-                                    <Bar data={dataLine}></Bar>
-                                </div>
                             </div>
                         </div>
                     </div>

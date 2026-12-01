@@ -27,6 +27,22 @@
     font-size: 2rem;
     color: white;
 }
+.dashboard-card {
+    background-color: #ffffff;
+    transition: background-color 0.3s ease;
+}
+
+.DashboardCardBlue:hover{
+    background-color: #cff7fc;
+}
+
+.DashboardCardRed:hover{
+    background-color: #ffdbdb;
+}
+
+.DashboardCardYellow:hover{
+    background-color: #fffcc9;
+}
 
 .chamado_button:hover{
     background-color: grey;
@@ -50,6 +66,7 @@ td{
     border-right: 1px solid lightgray;
     padding-bottom: 6.25rem;
     padding-top: 0.25rem;
+    width: 100%;
 }
 
 .chamado_table_row:hover{
