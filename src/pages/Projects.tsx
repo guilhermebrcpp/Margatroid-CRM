@@ -87,7 +87,7 @@ function Projects() {
                     {loading && <p style={{marginTop:"1rem"}}>Carregando...</p>}
                     {!loading && !error && rows.length === 0 && <p style={{marginTop:"1rem"}}>Nenhum projeto cadastrado ainda.</p>}
 
-                    <table>
+                    <table style={{width:"100%"}}>
                         <tbody>
                             {rows.map((row, i) => (
                                 <tr className="chamado_table_row" key={row.id ?? i}>

@@ -1,4 +1,4 @@
-import {Line, Bar, Pie} from "react-chartjs-2";
+import {Line, Bar, Pie, Doughnut} from "react-chartjs-2";
 import "../context/ContactsContext.tsx";
 import {
     Chart as ChartJS, 
@@ -28,15 +28,16 @@ ChartJS.register(
 );
 
 const data = {
-  labels: ['Website', 'Sistema de Gestão', 'Segurança'],
+  labels: ['Pausado', 'Atrasado', 'Em andamento', 'Concluido'],
   datasets: [
     {
       label: '# de projetos',
-      data: [19, 12, 3],
+      data: [3, 2, 10, 7],
       backgroundColor: [
-        'rgb(43, 145, 213)',
         'rgb(255, 207, 86)',
         'rgb(255, 99, 133)',
+        'rgb(43, 145, 213)',
+        'rgb(86, 255, 111)',
       ]
     },
   ],
@@ -189,10 +190,10 @@ function HomePage(){
                     <br></br>
                     
                     <div className="row">
-                        <div className="col">
-                            <h3 style={{textAlign:"left"}}>Tipos de Projeto</h3>
+                        <div className="col" style={{display:"flex", alignItems:"center", justifyContent:"center", flexDirection:"column"}}>
+                            <h3 style={{textAlign:"center"}}>Status dos Projetos</h3>
                             <div style={{width:"25rem", height:"15rem", margin:"0 auto"}}>
-                                <Pie data={data} options={{maintainAspectRatio: false, plugins: { legend: { position: 'right' }}}}></Pie>
+                                <Doughnut data={data} options={{maintainAspectRatio: false, plugins: { legend: { position: 'right' }}}}></Doughnut>
                             </div>
                         </div>
                         <div className="col" style={{display:"flex", alignItems:"center", justifyContent:"center"}}>
@@ -211,20 +212,19 @@ function HomePage(){
                         <div className="col">
                             <div style={{border:"1px solid grey", borderRadius:"0.5rem", padding:"1rem", boxShadow:"4px 4px 10px grey"}}>
                                 <h3 style={{textAlign:"left", marginBottom:"1rem"}}>Projetos recentes</h3>
-                                <table>
+                                <table style={{width:"100%"}}>
                                     <tr>
-                                        <th style={{minWidth:"10rem"}}>Projeto</th>
-                                        <th style={{minWidth:"10rem"}}>Cliente</th>
-                                        <th style={{minWidth:"10rem"}}>Tipo</th>
-                                        <th style={{minWidth:"10rem"}}>Prazo</th>
-                                        <th style={{minWidth:"10rem"}}>Status</th>
+                                        <th style={{}}>Projeto</th>
+                                        <th style={{}}>Cliente</th>
+                                        <th style={{}}>Tipo</th>
+                                        <th style={{}}>Prazo</th>
+                                        <th style={{}}>Status</th>
                                     </tr>
                                     {projects_table}
                                 </table>
                             </div>
                         </div>
                     </div>
-                    <hr></hr>
                     
                 </div>
             </>
