@@ -83,6 +83,11 @@ function Clients() {
                     <button type="button" className="cl-btn cl-btn-primary" onClick={() => setShowModal(true)}>
                         <AddRegular /> Adicionar cliente
                     </button>
+            <DashBoard></DashBoard>
+            <div style={{overflow:"auto", height:"100vh", padding:"2rem"}}>
+                <div style={{display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:"1.5rem"}}>
+                    <h1 style={{margin:0}}>Clientes</h1>
+                    <Link to="/clientes/novo" className="jaga-btn">+ Adicionar cliente</Link>
                 </div>
 
                 {error && (

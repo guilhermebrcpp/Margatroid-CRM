@@ -7,6 +7,7 @@ import { AppsListRegular, BoardRegular, DashboardRegular, PeopleTeamRegular, Set
 function DashBoard(){
     return(
         <div className="container" style={{flexShrink:0, margin:0, minWidth:"15rem", maxWidth:"15rem", height:"100vh", backgroundColor:"rgb(52, 80, 107)", padding:"0rem"}}>
+        <div className="container" style={{float:"left", minWidth:"15rem", maxWidth:"15rem", height:"100vh", backgroundColor:"rgb(52, 80, 107)", padding:"0rem"}}>
             {/* Lgo */}
             <div style={{paddingLeft:"1rem", paddingBottom:"1rem", paddingTop:"1rem", width:"100%", display:"flex", alignContent:"center", alignItems:"center", backgroundColor:"rgb(64, 77, 176)"}}>
                 <img src={logo} style={{width:"3rem", display:"inline-block"}}></img>
@@ -16,6 +17,7 @@ function DashBoard(){
                 <DashBoardButton title="DashBoard" link="/" children={<DashboardRegular className="DashBoardIcon"/>}></DashBoardButton>
                 <DashBoardButton title="Clientes" link="/clientes" children={<PeopleTeamRegular className="DashBoardIcon"/>}></DashBoardButton>
                 <DashBoardButton title="Lead" link="/leads" children={<AppsListRegular className="DashBoardIcon"/>}></DashBoardButton>
+                <DashBoardButton title="Lead" link="/chamados" children={<AppsListRegular className="DashBoardIcon"/>}></DashBoardButton>
                 <DashBoardButton title="Projetos" link="/projetos" children={<SettingsCogMultipleFilled className="DashBoardIcon"/>}></DashBoardButton>
                 <DashBoardButton title="Configurações" link="/" children={<SettingsRegular className="DashBoardIcon"/>}></DashBoardButton>
             </div>
