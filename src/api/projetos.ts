@@ -96,7 +96,7 @@ export async function converterLeadEmProjeto(lead: ChamadoApi, agente: AgenteApi
     }
     await createProjeto({
         titulo: lead.titulo,
-        descricao: lead.descricao ?? "",
+        descricao: lead.conteudo ?? "",
         cnpj_cliente: lead.cnpj_cliente,
         id_agente: idAgente,
     });

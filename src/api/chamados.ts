@@ -17,7 +17,8 @@ export const LEADS_PATH = "/lead";
 export type ChamadoApi = {
     id?: number | string;
     titulo: string;
-    descricao?: string | null;
+    /** Descrição do lead (coluna "conteudo" no banco). */
+    conteudo?: string | null;
     /** CNPJ do cliente (chave estrangeira). A API pode devolvê-lo como número. */
     cnpj_cliente: number | string;
     created_at?: string;
@@ -29,7 +30,7 @@ export async function fetchChamados(): Promise<ChamadoApi[]> {
     return Array.isArray(json) ? json : (json?.data ?? []);
 }
 
-export type NovoChamado = { titulo: string; descricao: string; cnpj_cliente: string };
+export type NovoChamado = { titulo: string; conteudo: string; cnpj_cliente: string };
 
 export async function createChamado(chamado: NovoChamado) {
     // O CNPJ vai sempre sem pontuação

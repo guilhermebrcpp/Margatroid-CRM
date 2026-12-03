@@ -39,7 +39,7 @@ function AddLeadModal({ onClose, onSaved }: AddLeadModalProps) {
 
         setSubmitting(true);
         try {
-            await createChamado({ titulo: titulo.trim(), descricao: descricao.trim(), cnpj_cliente: cnpj });
+            await createChamado({ titulo: titulo.trim(), conteudo: descricao.trim(), cnpj_cliente: cnpj });
             onSaved(titulo.trim());
             onClose();
         } catch (err) {

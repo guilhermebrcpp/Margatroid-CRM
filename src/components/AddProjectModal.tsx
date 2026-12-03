@@ -147,7 +147,7 @@ function AddProjectModal({ onClose, onConverted }: AddProjectModalProps) {
                                         <span>
                                             <span className="cl-pick-title">{l.titulo}</span>
                                             <span className="cl-pick-meta">{cliente}</span>
-                                            {l.descricao && <span className="cl-pick-desc">{l.descricao}</span>}
+                                            {l.conteudo && <span className="cl-pick-desc">{l.conteudo}</span>}
                                         </span>
                                     </label>
                                 </li>

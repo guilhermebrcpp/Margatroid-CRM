@@ -55,7 +55,7 @@ function Chamados() {
         if (!q) return rows;
         return rows.filter(row => {
             const cliente = getContact(String(row.cnpj_cliente))?.name ?? "";
-            const texto = normalizeText([row.titulo, row.descricao, cliente, formatStoredCnpj(row.cnpj_cliente)].filter(Boolean).join(" "));
+            const texto = normalizeText([row.titulo, row.conteudo, cliente, formatStoredCnpj(row.cnpj_cliente)].filter(Boolean).join(" "));
             return texto.includes(q) || (qDigits.length > 0 && normalizeCnpj(row.cnpj_cliente).includes(qDigits));
         });
     }, [rows, query, getContact]);
@@ -119,7 +119,7 @@ function Chamados() {
                             {filtered.map((row, i) => (
                                 <tr className="chamado_table_row" key={row.id ?? i}>
                                     <td className="chamado_table_cell chamado_table_cell_title" style={{width:"13%"}}>{row.titulo}</td>
-                                    <td className="chamado_table_cell" style={{width:"55%"}}>{row.descricao}</td>
+                                    <td className="chamado_table_cell" style={{width:"55%"}}>{row.conteudo}</td>
                                     <td className="chamado_table_cell" style={{width:"7%"}}>
                                         {getContact(String(row.cnpj_cliente))?.name ?? formatStoredCnpj(row.cnpj_cliente)}
                                     </td>
