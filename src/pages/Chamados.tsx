@@ -88,6 +88,7 @@ function Chamados() {
                         <p style={{display:"block", textAlign:"left", marginBottom:"0rem", marginRight:"1rem", fontWeight:"600"}}>Total</p>
                         <p style={{display:"block", marginBottom:"0rem"}}>{rows.length}</p>
                     </div>
+                    {/*
                     <div style={{display:"flex", width:"15rem", cursor:"pointer", marginRight:"0.25rem", padding:"0.5rem 0.75rem 0.5rem 0.75rem", border:"1px solid grey", borderRadius:"0.5rem 0.5rem 0rem 0rem", alignContent:"center", alignItems:"center"}}>
                         <p style={{display:"block", textAlign:"left", marginBottom:"0rem", marginRight:"1rem", fontWeight:"600"}}>Não Tratados</p>
                         <p style={{display:"block", marginBottom:"0rem"}}>{rows.length}</p>
@@ -100,6 +101,7 @@ function Chamados() {
                         <p style={{display:"block", textAlign:"left", marginBottom:"0rem", marginRight:"1rem", fontWeight:"600"}}>Tratados</p>
                         <p style={{display:"block", marginBottom:"0rem"}}>0</p>
                     </div>
+                    */}
                     </div>
 
                     {error && (
@@ -114,7 +116,7 @@ function Chamados() {
                     {!loading && !error && rows.length === 0 && <p style={{marginTop:"1rem"}}>Nenhum lead cadastrado ainda.</p>}
                     {!loading && !error && rows.length > 0 && filtered.length === 0 && <p style={{marginTop:"1rem"}}>Nenhum resultado para “{query.trim()}”.</p>}
 
-                    <table>
+                    <table style={{width:"100%"}}>
                         <tbody>
                             {filtered.map((row, i) => (
                                 <tr className="chamado_table_row" key={row.id ?? i}>
