@@ -2,9 +2,9 @@
 //
 //   GET  /api/projeto       -> lista de projetos
 //   POST /api/projeto       -> cria projeto
-//   PUT  /api/projeto/:id   -> atualiza projeto (edição pelo detalhe do projeto)
+//   PATCH /api/projeto/:id  -> atualiza projeto (edição pelo detalhe do projeto)
 //
-// ATENÇÃO: a rota PUT /api/projeto/:id precisa existir no backend.
+// ATENÇÃO: a rota PATCH /api/projeto/:id precisa existir no backend.
 
 import { request } from "./http";
 import { deleteChamado, type ChamadoApi } from "./chamados";
@@ -66,14 +66,14 @@ export async function createProjeto(projeto: {
     });
 }
 
-/** Atualiza um projeto. Envia o registro completo (como em clientes), sem o "id" no corpo. */
+/** Atualiza um projeto com PATCH. Envia o registro completo, sem o "id" no corpo. */
 export async function updateProjeto(projeto: ProjetoApi) {
     if (projeto.id === undefined || projeto.id === null) {
         throw new Error('O projeto não tem o campo "id", necessário para editá-lo.');
     }
     const { id, ...dados } = projeto;
     await request(`/projeto/${encodeURIComponent(String(id))}`, {
-        method: "PUT",
+        method: "PATCH",
         body: { ...dados, cnpj_cliente: normalizeCnpj(dados.cnpj_cliente) },
     });
 }
