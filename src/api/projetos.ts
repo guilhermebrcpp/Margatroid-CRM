@@ -1,7 +1,10 @@
 // Projetos.
 //
-//   GET  /api/projeto   -> lista de projetos
-//   POST /api/projeto   -> cria projeto
+//   GET  /api/projeto       -> lista de projetos
+//   POST /api/projeto       -> cria projeto
+//   PUT  /api/projeto/:id   -> atualiza projeto (edição pelo detalhe do projeto)
+//
+// ATENÇÃO: a rota PUT /api/projeto/:id precisa existir no backend.
 
 import { request } from "./http";
 import { deleteChamado, type ChamadoApi } from "./chamados";
@@ -17,14 +20,25 @@ export type ProjetoApi = {
     id_agente?: number | null;
     tipo?: string | null;
     /** Numérico. A coluna é NOT NULL, por isso todo projeto novo precisa de um valor. */
-    status?: number;
+    status?: number | null;
     /** Preenchida pelo próprio banco ao inserir. */
-    data_inicio?: string;
+    data_inicio?: string | null;
     data_conclusao?: string | null;
 };
 
 /** Valor de "status" de um projeto recém-criado (a coluna não aceita null). Ajuste se 0 não for "novo". */
 export const STATUS_PROJETO_INICIAL = 0;
+
+/**
+ * Rótulos do campo "status". Preencha conforme os valores do banco, ex.: { 0: "Pausado", 2: "Em andamento" }.
+ * Enquanto estiver vazio, a tela mostra "Código <n>".
+ */
+export const STATUS_PROJETO_LABELS: Record<number, string> = {};
+
+export const statusProjetoLabel = (status?: number | null): string => {
+    if (status === undefined || status === null) return "—";
+    return STATUS_PROJETO_LABELS[status] ?? `Código ${status}`;
+};
 
 export async function fetchProjetos(): Promise<ProjetoApi[]> {
     const res = await request("/projeto");
@@ -49,6 +63,18 @@ export async function createProjeto(projeto: {
             status: STATUS_PROJETO_INICIAL,
             id_agente: projeto.id_agente,
         },
+    });
+}
+
+/** Atualiza um projeto. Envia o registro completo (como em clientes), sem o "id" no corpo. */
+export async function updateProjeto(projeto: ProjetoApi) {
+    if (projeto.id === undefined || projeto.id === null) {
+        throw new Error('O projeto não tem o campo "id", necessário para editá-lo.');
+    }
+    const { id, ...dados } = projeto;
+    await request(`/projeto/${encodeURIComponent(String(id))}`, {
+        method: "PUT",
+        body: { ...dados, cnpj_cliente: normalizeCnpj(dados.cnpj_cliente) },
     });
 }
 

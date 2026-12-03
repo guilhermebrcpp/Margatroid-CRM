@@ -1,15 +1,18 @@
 // Leads (tabela "chamado" no banco).
 //
-//   GET    /api/chamado       -> lista de leads
-//   POST   /api/chamado       -> cria lead
-//   DELETE /api/chamado/:id   -> remove lead (usado ao converter o lead em projeto)
+//   GET    /api/lead       -> lista de leads
+//   POST   /api/lead       -> cria lead
+//   DELETE /api/lead/:id   -> remove lead (usado ao converter o lead em projeto)
 //
-// ATENÇÃO: o backend precisa ter a rota DELETE /api/chamado/:id. Ela não existia na versão
-// do backend que está no histórico do git (só havia GET e POST).
+// O caminho fica em LEADS_PATH. Se o backend mudar o nome da rota, troque só essa linha.
+// ATENÇÃO: o backend precisa ter a rota DELETE /api/lead/:id.
 // Presume-se que a chave primária da tabela se chame "id" (padrão do Supabase).
 
 import { request } from "./http";
 import { normalizeCnpj } from "../utils/cnpj";
+
+/** Caminho da rota de leads no backend. */
+export const LEADS_PATH = "/lead";
 
 export type ChamadoApi = {
     id?: number | string;
@@ -21,7 +24,7 @@ export type ChamadoApi = {
 };
 
 export async function fetchChamados(): Promise<ChamadoApi[]> {
-    const res = await request("/chamado");
+    const res = await request(LEADS_PATH);
     const json = await res.json();
     return Array.isArray(json) ? json : (json?.data ?? []);
 }
@@ -30,9 +33,9 @@ export type NovoChamado = { titulo: string; descricao: string; cnpj_cliente: str
 
 export async function createChamado(chamado: NovoChamado) {
     // O CNPJ vai sempre sem pontuação
-    await request("/chamado", { method: "POST", body: { ...chamado, cnpj_cliente: normalizeCnpj(chamado.cnpj_cliente) } });
+    await request(LEADS_PATH, { method: "POST", body: { ...chamado, cnpj_cliente: normalizeCnpj(chamado.cnpj_cliente) } });
 }
 
 export async function deleteChamado(id: number | string) {
-    await request(`/chamado/${encodeURIComponent(String(id))}`, { method: "DELETE" });
+    await request(`${LEADS_PATH}/${encodeURIComponent(String(id))}`, { method: "DELETE" });
 }

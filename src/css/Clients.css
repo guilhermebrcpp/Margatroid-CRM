@@ -359,3 +359,42 @@
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+/* ===== Detalhe do projeto (pop-up maior) ===== */
+.cl-modal-lg {
+    max-width: 52rem;
+}
+
+.pd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+}
+
+.pd-full {
+    grid-column: 1 / -1;
+}
+
+.pd-label {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 0.85rem;
+    color: grey;
+}
+
+.pd-value {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.pd-text {
+    margin: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+    .pd-grid {
+        grid-template-columns: 1fr;
+    }
+}

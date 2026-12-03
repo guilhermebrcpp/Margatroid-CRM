@@ -1,21 +1,13 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AddRegular, CheckmarkCircleRegular, SearchRegular } from "@fluentui/react-icons";
 import AddProjectModal from "../components/AddProjectModal";
+import ProjectDetailModal from "../components/ProjectDetailModal";
 import { fetchProjetos, type ProjetoApi } from "../api/projetos";
 import { useContacts } from "../context/ContactsContext";
-import { formatStoredCnpj } from "../utils/cnpj";
+import { formatStoredCnpj, normalizeCnpj, onlyDigits } from "../utils/cnpj";
+import { formatDate } from "../utils/date";
+import { normalizeText } from "../utils/search";
 import "../css/Clients.css";
-
-const formatDate = (value?: string) => {
-    if (!value) return "—";
-    const date = new Date(value);
-    if (isNaN(date.getTime())) return "—";
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
-    const day = String(date.getDate()).padStart(2, '0');
-
-    return `${year}-${month}-${day}`;
-};
 
 function Projects() {
     const { getContact } = useContacts();
@@ -23,6 +15,8 @@ function Projects() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [showModal, setShowModal] = useState(false);
+    const [selectedId, setSelectedId] = useState<string | null>(null);
+    const [query, setQuery] = useState("");
     const [toast, setToast] = useState<string | null>(null);
 
     // silent: recarrega em segundo plano, sem trocar a tabela por "Carregando..."
@@ -52,6 +46,23 @@ function Projects() {
         return () => clearTimeout(t);
     }, [toast]);
 
+    // Pesquisa por título, descrição, tipo, cliente e CNPJ (com ou sem pontuação)
+    const filtered = useMemo(() => {
+        const q = normalizeText(query.trim());
+        const qDigits = onlyDigits(query);
+        if (!q) return rows;
+        return rows.filter(row => {
+            const cliente = getContact(String(row.cnpj_cliente))?.name ?? "";
+            const texto = normalizeText(
+                [row.titulo, row.descricao, row.tipo, cliente, formatStoredCnpj(row.cnpj_cliente)].filter(Boolean).join(" ")
+            );
+            return texto.includes(q) || (qDigits.length > 0 && normalizeCnpj(row.cnpj_cliente).includes(qDigits));
+        });
+    }, [rows, query, getContact]);
+
+    // O pop-up lê o projeto da lista atual, assim ele mostra os dados novos depois de salvar
+    const selected = selectedId === null ? undefined : rows.find(p => String(p.id) === selectedId);
+
     return (
         <div>
             <div style={{padding:"2rem", paddingTop:"1rem"}}>
@@ -60,7 +71,13 @@ function Projects() {
                     <div style={{display:"flex", alignItems:"center", gap:"1rem", flexWrap:"wrap"}}>
                         <div style={{border:"1px solid grey", borderRadius:"0.5rem", padding:"0.25rem", display:"flex", alignItems:"center", width:"30rem"}}>
                             <SearchRegular style={{fontSize:"1.5rem"}}/>
-                            <input type="text" placeholder="Pesquisar projetos" style={{border:"none", width:"auto"}}></input>
+                            <input
+                                type="text"
+                                placeholder="Pesquisar projetos"
+                                value={query}
+                                onChange={e => setQuery(e.target.value)}
+                                style={{border:"none", width:"auto"}}
+                            ></input>
                         </div>
                         <button type="button" className="cl-btn cl-btn-primary" style={{marginLeft:"auto"}} onClick={() => setShowModal(true)}>
                             <AddRegular /> Adicionar projeto
@@ -86,11 +103,24 @@ function Projects() {
                     )}
                     {loading && <p style={{marginTop:"1rem"}}>Carregando...</p>}
                     {!loading && !error && rows.length === 0 && <p style={{marginTop:"1rem"}}>Nenhum projeto cadastrado ainda.</p>}
+                    {!loading && !error && rows.length > 0 && filtered.length === 0 && (
+                        <p style={{marginTop:"1rem"}}>Nenhum resultado para “{query.trim()}”.</p>
+                    )}
 
                     <table style={{width:"100%"}}>
                         <tbody>
-                            {rows.map((row, i) => (
-                                <tr className="chamado_table_row" key={row.id ?? i}>
+                            {filtered.map((row, i) => (
+                                <tr
+                                    className="chamado_table_row"
+                                    key={row.id ?? i}
+                                    onClick={() => row.id != null && setSelectedId(String(row.id))}
+                                    onKeyDown={e => {
+                                        if (e.key === "Enter" && row.id != null) setSelectedId(String(row.id));
+                                    }}
+                                    tabIndex={0}
+                                    role="button"
+                                    aria-label={`Abrir projeto ${row.titulo}`}
+                                >
                                     <td className="chamado_table_cell chamado_table_cell_title" style={{width:"13%"}}>{row.titulo}</td>
                                     <td className="chamado_table_cell" style={{width:"55%"}}>{row.descricao}</td>
                                     <td className="chamado_table_cell" style={{width:"7%"}}>
@@ -111,6 +141,17 @@ function Projects() {
                         // Recarrega sempre: o projeto já existe, mesmo que o lead não tenha saído de Leads
                         reload();
                         if (leadRemovido) setToast(`“${titulo}” foi movido de Leads para Projetos.`);
+                    }}
+                />
+            )}
+
+            {selected && (
+                <ProjectDetailModal
+                    projeto={selected}
+                    onClose={() => setSelectedId(null)}
+                    onSaved={titulo => {
+                        reload();
+                        setToast(`Projeto “${titulo}” atualizado.`);
                     }}
                 />
             )}
