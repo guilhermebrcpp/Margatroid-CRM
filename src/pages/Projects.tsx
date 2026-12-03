@@ -76,7 +76,7 @@ function Projects() {
                                 placeholder="Pesquisar projetos"
                                 value={query}
                                 onChange={e => setQuery(e.target.value)}
-                                style={{border:"none", width:"auto"}}
+                                style={{border:"none", outline:"none", width:"auto"}}
                             ></input>
                         </div>
                         <button type="button" className="cl-btn cl-btn-primary" style={{marginLeft:"auto"}} onClick={() => setShowModal(true)}>

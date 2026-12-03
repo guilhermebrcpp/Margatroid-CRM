@@ -74,7 +74,7 @@ function Chamados() {
                     <div style={{display:"flex", alignItems:"center", gap:"1rem", flexWrap:"wrap"}}>
                         <div style={{border:"1px solid grey", borderRadius:"0.5rem", padding:"0.25rem", display:"flex", alignItems:"center", width:"30rem"}}>
                             <SearchRegular style={{fontSize:"1.5rem"}}/>
-                            <input type="text" placeholder="Pesquisar Lead" value={query} onChange={e => setQuery(e.target.value)} style={{border:"none", width:"auto"}}></input>
+                            <input type="text" placeholder="Pesquisar Lead" value={query} onChange={e => setQuery(e.target.value)} style={{border:"none", outline:"none", width:"auto"}}></input>
                         </div>
                         <button type="button" className="cl-btn cl-btn-primary" style={{marginLeft:"auto"}} onClick={() => setShowModal(true)}>
                             <AddRegular /> Adicionar lead
