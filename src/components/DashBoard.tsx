@@ -17,7 +17,7 @@ function DashBoard(){
                 <DashBoardButton title="Clientes" link="/clientes" children={<PeopleTeamRegular className="DashBoardIcon"/>}></DashBoardButton>
                 <DashBoardButton title="Lead" link="/leads" children={<AppsListRegular className="DashBoardIcon"/>}></DashBoardButton>
                 <DashBoardButton title="Projetos" link="/projetos" children={<SettingsCogMultipleFilled className="DashBoardIcon"/>}></DashBoardButton>
-                <DashBoardButton title="Configurações" link="/" children={<SettingsRegular className="DashBoardIcon"/>}></DashBoardButton>
+                {/*<DashBoardButton title="Configurações" link="/" children={<SettingsRegular className="DashBoardIcon"/>}></DashBoardButton>*/}
             </div>
         </div>
     );

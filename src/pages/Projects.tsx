@@ -165,4 +165,4 @@ function Projects() {
     );
 }
 
-export default Chamados;
+export default Projects;
