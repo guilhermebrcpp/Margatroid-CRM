@@ -15,7 +15,7 @@ import {
 } from "chart.js";
 import { AppsListRegular, PeopleTeamRegular, SettingsCogMultipleFilled } from "@fluentui/react-icons";
 import { useContacts } from "../context/ContactsContext";
-import { fetchProjetos, statusProjetoLabel, type ProjetoApi } from "../api/projetos";
+import { fetchProjetos, type ProjetoApi } from "../api/projetos";
 import { fetchChamados, type ChamadoApi } from "../api/chamados";
 import { formatStoredCnpj } from "../utils/cnpj";
 import { formatDate, timestamp } from "../utils/date";
@@ -179,23 +179,22 @@ function HomePage() {
                                         <th style={{ textAlign: "left" }}>Cliente</th>
                                         <th style={{ textAlign: "left" }}>Tipo</th>
                                         <th style={{ textAlign: "left" }}>Prazo</th>
-                                        <th style={{ textAlign: "left" }}>Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {dados === null && (
                                         <tr>
-                                            <td colSpan={5} style={{ paddingTop: "0.5rem" }}>Carregando...</td>
+                                            <td colSpan={4} style={{ paddingTop: "0.5rem" }}>Carregando...</td>
                                         </tr>
                                     )}
                                     {dados && dados.projetos === null && (
                                         <tr>
-                                            <td colSpan={5} style={{ paddingTop: "0.5rem" }}>Não foi possível carregar os projetos.</td>
+                                            <td colSpan={4} style={{ paddingTop: "0.5rem" }}>Não foi possível carregar os projetos.</td>
                                         </tr>
                                     )}
                                     {dados?.projetos && dados.projetos.length === 0 && (
                                         <tr>
-                                            <td colSpan={5} style={{ paddingTop: "0.5rem" }}>Nenhum projeto cadastrado ainda.</td>
+                                            <td colSpan={4} style={{ paddingTop: "0.5rem" }}>Nenhum projeto cadastrado ainda.</td>
                                         </tr>
                                     )}
                                     {recentes.map((p, i) => (
@@ -204,7 +203,6 @@ function HomePage() {
                                             <td>{getContact(String(p.cnpj_cliente))?.name ?? formatStoredCnpj(p.cnpj_cliente)}</td>
                                             <td>{p.tipo || "—"}</td>
                                             <td>{formatDate(p.data_conclusao)}</td>
-                                            <td>{statusProjetoLabel(p.status)}</td>
                                         </tr>
                                     ))}
                                 </tbody>

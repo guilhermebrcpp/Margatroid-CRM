@@ -10,12 +10,12 @@
 // Se alguma for diferente no backend, ajuste apenas aqui:
 //   GET  /api/cliente          -> lista de clientes
 //   POST /api/cliente          -> cria cliente
-//   PUT  /api/cliente/:cnpj    -> atualiza cliente (troque para PATCH em UPDATE_METHOD se for o caso)
+//   PATCH  /api/cliente/:cnpj    -> atualiza cliente (troque para PATCH em UPDATE_METHOD se for o caso)
 
 import { normalizeCnpj } from "../utils/cnpj";
 import { request } from "./http";
 
-const UPDATE_METHOD: "PUT" | "PATCH" = "PUT";
+const UPDATE_METHOD: "PUT" | "PATCH" = "PATCH";
 
 export type ClienteApi = {
     /** Chave primária. Enviado como texto com 14 dígitos, sem pontuação. (A API pode devolvê-lo como número.) */
